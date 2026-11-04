@@ -89,7 +89,7 @@ namespace Software_house_project.services
             {
                 for (int j = 0; j < employees.Count - i - 1; j++)
                 {
-                    if(employees[j].name[0] > employees[j + 1].name[0])
+                    if (employees[j].name.CompareTo(employees[j + 1].name) > 0)
                     {
                         employee temp = employees[j];
                         employees[j] = employees[j + 1];
@@ -102,5 +102,64 @@ namespace Software_house_project.services
 
             return employees;
         }
+       
+        public List<employee> SearchEmployee(int choice, string name, int id, int category, float min, float max)
+        {
+            List<employee> result = new List<employee>();
+
+            foreach (employee emp in employees)
+            {
+                if (choice == 1)
+                {
+                    // Search by name
+                    for (int i = 0; i < emp.name.Length; i++)
+                    {
+                        char ch = emp.name[i];
+
+                        if (ch >= 'A' && ch <= 'Z')
+                            ch = (char)(ch + 32);
+
+                        char search = name[0];
+
+                        if (search >= 'A' && search <= 'Z')
+                            search = (char)(search + 32);
+
+                        if (ch == search)
+                        {
+                            result.Add(emp);
+                            break;
+                        }
+                    }
+                }
+                else if (choice == 2)
+                {
+                    // Search by ID
+                    if (emp.id == id)
+                        result.Add(emp);
+                }
+                else if (choice == 3)
+                {
+                    // Search by age category
+                    if (category == 1 && emp.age < 25)
+                        result.Add(emp);
+
+                    else if (category == 2 && emp.age >= 25 && emp.age <= 30)
+                        result.Add(emp);
+
+                    else if (category == 3 && emp.age > 30)
+                        result.Add(emp);
+                }
+                else if (choice == 4)
+                {
+                    // Search by salary range
+                    if (emp.salary >= min && emp.salary <= max)
+                        result.Add(emp);
+                }
+            }
+
+            return result;
+        }
+     
     }
+   
 }
