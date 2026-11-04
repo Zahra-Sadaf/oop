@@ -1,6 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="AdminUI.cs" />
-  </Folder>
+  <Folder Name="/Solution Items/" />
   <Project Path="Software house project.csproj" />
 </Solution>

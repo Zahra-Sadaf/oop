@@ -13,7 +13,7 @@ namespace Software_house_project
 
             while (true)
             {
-                Console.Clear();
+               
                 Console.WriteLine("===== SOFTWARE HOUSE MANAGEMENT SYSTEM =====");
                 Console.WriteLine("1. Admin");
                 Console.WriteLine("2. Employee");
