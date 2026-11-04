@@ -8,7 +8,6 @@ namespace Software_house_project.UI_LAYER
     internal class EmployeeUI
     {
         private readonly EmployeeService _service;
-
         public EmployeeUI()
         {
             _service = new EmployeeService();
